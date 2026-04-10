@@ -1,0 +1,10 @@
+severity_levels:
+  - P0
+  - P1
+  - P2
+  - P3
+descriptions:
+  P0: 当前不可推进
+  P1: 关键缺口，需先修正
+  P2: 中等风险，建议在下一步前处理
+  P3: 低风险或优化项

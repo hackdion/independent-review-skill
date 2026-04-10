@@ -1,0 +1,57 @@
+type: object
+additionalProperties: false
+required:
+  - verdict
+  - findings
+  - recommendations
+  - residual_risks
+properties:
+  verdict:
+    type: string
+    enum:
+      - proceed
+      - revise_then_proceed
+      - do_not_proceed
+  findings:
+    type: array
+    minItems: 1
+    items:
+      type: object
+      additionalProperties: false
+      required:
+        - severity
+        - title
+        - summary
+        - location
+        - risk
+      properties:
+        severity:
+          type: string
+          enum:
+            - P0
+            - P1
+            - P2
+            - P3
+        title:
+          type: string
+          minLength: 1
+        summary:
+          type: string
+          minLength: 1
+        location:
+          type: string
+          minLength: 1
+        risk:
+          type: string
+          minLength: 1
+  recommendations:
+    type: array
+    minItems: 1
+    items:
+      type: string
+      minLength: 1
+  residual_risks:
+    type: array
+    items:
+      type: string
+      minLength: 1
